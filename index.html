@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Surprise</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Times New Roman", serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: skyblue;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      position: relative;
+    }
+
+    /* POV Heading */
+    h1 {
+      position: absolute;
+      top: 8%;
+      text-align: center;
+      color: #ffcc33;
+      font-size: 3.5rem;
+      animation: glow 2s infinite alternate;
+      z-index: 2;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #ffcc33;
+      }
+      to {
+        text-shadow: 0 0 25px #ff9900;
+      }
+    }
+
+    /* Paragraph Below POV */
+    .top-message {
+      position: absolute;
+      top: 24%;
+      width: 80%;
+      text-align: center;
+      font-size: 1.3rem;
+      line-height: 1.8;
+      color: white;
+      z-index: 2;
+      animation: fadeIn 3s ease-in-out infinite alternate;
+    }
+
+    /* Bottom Message */
+    .bottom-message {
+      position: absolute;
+      bottom: 8%;
+      font-size: 2.2rem;
+      color: #ff66c4;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out infinite alternate;
+      z-index: 2;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0.5;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .letter {
+      position: absolute;
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+      animation: float 8s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-120vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- First Line -->
+  <h1>POV: One Birthday Surprise 🎂</h1>
+
+  <!-- Paragraph -->
+  <p class="top-message">
+    Happy Birthday my BestFriend 💖  
+    Even though distance keeps us apart, you're always close in my thoughts and heart.
+    I really miss our moments together more than words can say.
+    Wishing you endless happiness today and always ✨
+   love you lotss 💓....and miss you always🤗💖
+  </p>
+
+  <!-- Floating Letters -->
+  <div class="container" id="container"></div>
+
+  <!-- Last Line -->
+  <div class="bottom-message">
+    Happy Birthday YOGA ❤️
+  </div>
+
+  <script>
+    const container = document.getElementById('container');
+
+    const chars = 'HAPPYBIRTHDAY YOGA❤️✨';
+
+    function createLetter() {
+      const letter = document.createElement('div');
+      letter.classList.add('letter');
+
+      letter.innerText = chars[Math.floor(Math.random() * chars.length)];
+
+      letter.style.left = Math.random() * 100 + 'vw';
+      letter.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      letter.style.fontSize = (Math.random() * 30 + 20) + 'px';
+
+      container.appendChild(letter);
+
+      setTimeout(() => {
+        letter.remove();
+      }, 10000);
+    }
+
+    setInterval(createLetter, 150);
+  </script>
+
+</body>
+</html>
